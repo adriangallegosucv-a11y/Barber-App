@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #0B0D10;
+    color: #f4f4f5;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #0B0D10;
+    background-image:
+      radial-gradient(circle at 14% 0%, rgba(37, 99, 235, 0.14), transparent 38%),
+      radial-gradient(circle at 88% 8%, rgba(220, 38, 38, 0.08), transparent 32%),
+      radial-gradient(circle at 50% 100%, rgba(29, 78, 216, 0.06), transparent 45%);
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator,
+  input[type='time']::-webkit-calendar-picker-indicator {
+    filter: invert(0.85) sepia(0.2) saturate(2) hue-rotate(190deg);
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-2xl border border-obsidian-700/90 bg-obsidian-850/90 shadow-card backdrop-blur-sm;
+  }
+
+  .royal-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-royal-600 via-royal-500 to-royal-600 px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_-10px_rgba(37,99,235,0.75)] transition-all duration-200 hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .ghost-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-obsidian-600/90 bg-obsidian-800/80 px-4 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:border-royal-500/60 hover:text-royal-200 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .dark-input {
+    @apply w-full rounded-xl border border-obsidian-600/90 bg-obsidian-900/90 px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition-colors focus:border-royal-500 focus:ring-2 focus:ring-royal-500/25;
+  }
+
+  .barber-stripe {
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      #1D4ED8 0%,
+      #2563EB 32%,
+      #FFFFFF 50%,
+      #DC2626 68%,
+      #b91c1c 100%
+    );
+  }
+}
+
+/* Scrollbar sutil oscuro */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0D10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #283042;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #364056;
+}
